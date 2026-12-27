@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details | FindIt Campus Lost &amp; Found</title>
+  <meta name="description" content="View comprehensive details of reported lost or found campus items and initiate claim submission.">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand" aria-label="FindIt Home">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Find<span>It</span></span>
+            <span class="brand-subtitle">Campus Lost &amp; Found</span>
+          </div>
+        </a>
+
+        <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <div class="nav-menu" id="primaryNav">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="browse-items.html" class="nav-link active">Browse Items</a></li>
+            <li><a href="report-lost.html" class="nav-link">Report Lost</a></li>
+            <li><a href="report-found.html" class="nav-link">Report Found</a></li>
+            <li><a href="student-dashboard.html" class="nav-link">Dashboard</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-navy btn-sm">Register</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding: 3rem 0; min-height: 80vh;">
+    <div class="container">
+      <!-- Back Navigation -->
+      <div style="margin-bottom: 1.5rem;">
+        <a href="browse-items.html" class="btn btn-outline btn-sm" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Browse Directory
+        </a>
+      </div>
+
+      <!-- Item Details Card -->
+      <div class="item-details-card">
+        <!-- Media / Image Column -->
+        <div class="item-details-media">
+          <div class="item-image-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span style="font-weight: 600; font-size: 0.875rem;">Item Image Placeholder</span>
+            <span style="font-size: 0.75rem; color: var(--slate-400);">Populated via Flask API /items/:id</span>
+          </div>
+        </div>
+
+        <!-- Info Column -->
+        <div class="item-details-info">
+          <div class="item-details-top">
+            <span class="badge badge-found" id="itemStatusBadge">Found Item</span>
+            <span style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--slate-400);">Item ID: #ITM-DEMO-01</span>
+          </div>
+
+          <h1 class="item-details-heading" id="itemTitle">Navy Blue Backpack with Charger</h1>
+
+          <!-- Meta Specifications -->
+          <table class="item-meta-table">
+            <tbody>
+              <tr>
+                <td>Category</td>
+                <td id="itemCategory">Bags and Wallets</td>
+              </tr>
+              <tr>
+                <td>Brand / Make</td>
+                <td id="itemBrand">Wildcraft</td>
+              </tr>
+              <tr>
+                <td>Primary Colour</td>
+                <td id="itemColour">Navy Blue / Black Accents</td>
+              </tr>
+              <tr>
+                <td>Date Reported</td>
+                <td id="itemDate">November 18, 2026</td>
+              </tr>
+              <tr>
+                <td>Campus Location</td>
+                <td id="itemLocation">Central Library (Handed to Reception)</td>
+              </tr>
+              <tr>
+                <td>Custody Status</td>
+                <td>Under Campus Collection Desk Custody</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Description Block -->
+          <div class="item-description-block">
+            <div class="item-description-label">Description &amp; Marks</div>
+            <div class="item-description-text" id="itemDescription">
+              Navy blue backpack discovered on the 2nd floor library study desk. Contains a black HP laptop power adapter and a spiral notebook. Handed over to the campus collection reception desk.
+            </div>
+          </div>
+
+          <!-- Student Privacy Shield Notice -->
+          <div style="background-color: var(--blue-50); border: 1px solid var(--blue-100); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1.75rem; font-size: 0.8125rem; color: var(--slate-600); display: flex; align-items: center; gap: 0.5rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--blue-600); flex-shrink: 0;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span><strong>Privacy Guard:</strong> Student phone numbers and private email addresses are shielded. Communications and claims are mediated exclusively through the FindIt portal.</span>
+          </div>
+
+          <!-- Actions -->
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="submit-claim.html" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              Submit Ownership Claim
+            </a>
+            <a href="browse-items.html" class="btn btn-outline btn-lg">
+              Back to Browse
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0; border: none;">
+        <p>&copy; 2026 FindIt – Smart Campus Lost and Found Management System.</p>
+        <div class="footer-bottom-links">
+          <a href="index.html">Home</a>
+          <a href="browse-items.html">Browse Items</a>
+          <a href="submit-claim.html">Submit Claim</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

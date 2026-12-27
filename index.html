@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt – Smart Campus Lost and Found Management System</title>
+  <meta name="description" content="FindIt is a smart campus lost and found management system that helps students report lost belongings, discover matches through an intelligent matching algorithm, and recover items securely through admin verification.">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       A. Navigation Bar
+       ====================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <!-- FindIt Logo -->
+        <a href="index.html" class="brand" aria-label="FindIt Home">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Find<span>It</span></span>
+            <span class="brand-subtitle">Campus Lost &amp; Found</span>
+          </div>
+        </a>
+
+        <!-- Mobile Navigation Toggle -->
+        <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu" id="primaryNav">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Home</a></li>
+            <li><a href="browse-items.html" class="nav-link">Browse Items</a></li>
+            <li><a href="#howItWorks" class="nav-link">How It Works</a></li>
+            <li><a href="#features" class="nav-link">Features</a></li>
+            <li><a href="#campusCollection" class="nav-link">Campus Collection</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="report-lost.html" class="btn btn-outline-navy btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Report Lost
+            </a>
+            <a href="report-found.html" class="btn btn-primary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Report Found
+            </a>
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+            <a href="register.html" class="btn btn-navy btn-sm">Register</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       B. Hero Section
+       ====================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-background-pattern"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge-wrapper">
+            <span class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              Smart Campus Lost &amp; Found Portal
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Smart, Fast &amp; Verified <span class="highlight">Campus Lost &amp; Found</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Lost something on campus? FindIt helps students report lost belongings, discover possible matches and recover their items through a secure and transparent verification process.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="report-lost.html" class="btn btn-lost btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              Report Lost Item
+            </a>
+            <a href="report-found.html" class="btn btn-found btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              Report Found Item
+            </a>
+            <a href="browse-items.html" class="btn btn-outline btn-lg">
+              Browse Items
+            </a>
+          </div>
+
+          <div class="hero-trust-list">
+            <div class="hero-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Secure Ownership Verification</span>
+            </div>
+            <div class="hero-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>100-Point Smart Match Engine</span>
+            </div>
+            <div class="hero-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span>Admin-Verified Handover</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demonstration Preview Showcase (Illustrative Example Only) -->
+        <div class="hero-visual">
+          <div class="hero-visual-card">
+            <div class="mockup-header">
+              <div class="mockup-header-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                  <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+                <span>Smart Match Engine · Demonstration Preview</span>
+              </div>
+              <div class="mockup-header-dots">
+                <span class="mockup-dot"></span>
+                <span class="mockup-dot"></span>
+                <span class="mockup-dot"></span>
+              </div>
+            </div>
+
+            <div class="mockup-body">
+              <div class="mockup-item-card">
+                <div class="mockup-item-top">
+                  <span class="mockup-tag lost">Reported Lost</span>
+                  <span class="mockup-item-id">Demo ID #LST-101</span>
+                </div>
+                <div class="mockup-item-main">
+                  <div class="mockup-item-thumb thumb-lost">🎒</div>
+                  <div class="mockup-item-details">
+                    <div class="mockup-item-name">Blue Laptop Backpack</div>
+                    <div class="mockup-item-meta">
+                      <span>🏷️ Bags &amp; Wallets</span>
+                      <span>📍 Academic Complex</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mockup-match-indicator">
+                <div class="match-pill">
+                  <span class="match-pill-pulse"></span>
+                  <span>95 / 100 · Strong Match Detected</span>
+                </div>
+              </div>
+
+              <div class="mockup-item-card">
+                <div class="mockup-item-top">
+                  <span class="mockup-tag found">Reported Found</span>
+                  <span class="mockup-item-id">Demo ID #FND-204</span>
+                </div>
+                <div class="mockup-item-main">
+                  <div class="mockup-item-thumb thumb-found">🎒</div>
+                  <div class="mockup-item-details">
+                    <div class="mockup-item-name">Navy Blue Backpack</div>
+                    <div class="mockup-item-meta">
+                      <span>🏷️ Bags &amp; Wallets</span>
+                      <span>🛡️ Handed to Campus Collection</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mockup-footer">
+              <div class="mockup-status-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>Admin Claim Verification Required</span>
+              </div>
+              <span class="mockup-item-id">Illustrative Preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Quick Search Bar Preview
+       ====================================================================== -->
+  <section class="search-banner-wrapper" id="quickSearch">
+    <div class="container">
+      <div class="search-banner">
+        <form class="search-form" id="quickSearchForm" action="browse-items.html" method="GET">
+          <div class="search-field">
+            <span class="search-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="text" class="search-input" id="searchKeyword" placeholder="Search by item name, category, or location..." autocomplete="off">
+          </div>
+
+          <div class="search-field">
+            <select class="search-select" id="searchCategory" aria-label="Select Category">
+              <option value="">All Categories</option>
+              <option value="Student ID Cards">Student ID Cards</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Bags and Wallets">Bags and Wallets</option>
+              <option value="Books and Notes">Books and Notes</option>
+              <option value="Keys and Accessories">Keys and Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <select class="search-select" id="searchType" aria-label="Select Listing Type">
+              <option value="">All Listings</option>
+              <option value="Lost">Lost Items</option>
+              <option value="Found">Found Items</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-navy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Search Directory
+          </button>
+        </form>
+
+        <div class="category-chips">
+          <span class="category-chips-label">Quick Categories:</span>
+          <button type="button" class="chip" data-category="Student ID Cards">🪪 Student ID Cards</button>
+          <button type="button" class="chip" data-category="Electronics">💻 Electronics</button>
+          <button type="button" class="chip" data-category="Bags and Wallets">🎒 Bags &amp; Wallets</button>
+          <button type="button" class="chip" data-category="Keys and Accessories">🔑 Keys &amp; Accessories</button>
+          <button type="button" class="chip" data-category="Books and Notes">📚 Books &amp; Notes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       C. How FindIt Works (Three Simple Steps)
+       ====================================================================== -->
+  <section class="section" id="howItWorks">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Campus Workflow</span>
+        <h2 class="section-title">How FindIt Works in 3 Simple Steps</h2>
+        <p class="section-desc">
+          FindIt simplifies lost item recovery into a transparent, secure three-stage lifecycle for students and campus administrators.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-badge-number">01</div>
+          <div class="step-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </div>
+          <h3 class="step-title">1. Report</h3>
+          <p class="step-desc">
+            Students report lost or found belongings. Submit comprehensive details including item category, brand, colour, date, campus location, description, and optional photo reference.
+          </p>
+          <ul class="step-checklist">
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Student lost &amp; found reporting forms
+            </li>
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Detailed campus location tagging
+            </li>
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Image upload preview before submission
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-badge-number">02</div>
+          <div class="step-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+              <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+              <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+              <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+              <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+              <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+            </svg>
+          </div>
+          <h3 class="step-title">2. Match</h3>
+          <p class="step-desc">
+            The system identifies possible matches using item details. Our multi-attribute scoring model calculates match scores (up to 100 points) to detect Strong and Possible matches.
+          </p>
+          <ul class="step-checklist">
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Compares Lost items with Found items
+            </li>
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              5-factor mathematical score breakdown
+            </li>
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Filters out weak or irrelevant listings
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-badge-number">03</div>
+          <div class="step-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <h3 class="step-title">3. Verify &amp; Recover</h3>
+          <p class="step-desc">
+            Admin verifies claims and manages item returns. Ownership is verified via proof questions or serial numbers, followed by in-person handover at designated campus collection points.
+          </p>
+          <ul class="step-checklist">
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Secure claim submission with proof
+            </li>
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Explicit administrator verification
+            </li>
+            <li class="step-checklist-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Confirmed physical handover process
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       D. Features Section
+       ====================================================================== -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">System Capabilities</span>
+        <h2 class="section-title">Core Features Built for College Communities</h2>
+        <p class="section-desc">
+          FindIt provides an integrated feature set that covers the entire lifecycle from initial report to verified item return.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-matching">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <path d="M11 8v6"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Smart Matching Engine</h3>
+          <p class="feature-desc">
+            Cross-references newly reported found items against existing lost item reports, alerting students when high-confidence matches are discovered.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-reporting">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h3 class="feature-title">Lost &amp; Found Reporting</h3>
+          <p class="feature-desc">
+            Structured reporting forms designed with standardized campus categories, location tags, date stamps, and image previews to capture essential details.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-score">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-title">Match Score Calculation</h3>
+          <p class="feature-desc">
+            Mathematical 100-point scoring algorithm combining Item Name (30), Category (30), Location (15), Date (15), and Description (10) to classify Strong and Possible matches.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-claim">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Secure Claim Submission</h3>
+          <p class="feature-desc">
+            Students can submit ownership claims on matching found items by providing private identifying details, secret markings, or device serial numbers.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-admin">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title">Admin Verification</h3>
+          <p class="feature-desc">
+            Designated campus administrators manually review submitted proof and claim explanations before approving any handover. Automatic approvals are strictly prevented.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-return">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title">Item Return Management</h3>
+          <p class="feature-desc">
+            Complete return workflow tracking: Awaiting Handover &rarr; Ready for Collection &rarr; Returned. Items are only marked Returned after physical custody handover is confirmed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       E. Campus Collection Section
+       ====================================================================== -->
+  <section class="section" id="campusCollection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Custody &amp; Handover</span>
+        <h2 class="section-title">Designated Campus Collection Locations</h2>
+        <p class="section-desc">
+          To ensure security, fairness, and accountability, physical handovers of all claimed items take place through officially designated campus collection points.
+        </p>
+      </div>
+
+      <div class="collection-info-card">
+        <div>
+          <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--navy-900); margin-bottom: 1rem;">
+            Secure Physical Handover Process
+          </h3>
+          <p style="font-size: 0.9375rem; color: var(--slate-600); line-height: 1.65; margin-bottom: 1.5rem;">
+            When an item is found on campus, it is deposited at an official campus collection point. Once a student's claim has been reviewed and approved by an administrator, the student visits the designated campus collection point to complete physical verification and take possession of their item.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="browse-items.html" class="btn btn-navy">Browse Found Items</a>
+            <a href="my-claims.html" class="btn btn-outline">Check Claim Status</a>
+          </div>
+        </div>
+
+        <div class="collection-points-list">
+          <div class="collection-point-item">
+            <div class="collection-point-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="collection-point-title">Chain of Custody Protection</div>
+              <div class="collection-point-desc">Items remain securely stored under administrative supervision until rightful ownership is demonstrated.</div>
+            </div>
+          </div>
+
+          <div class="collection-point-item">
+            <div class="collection-point-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="collection-point-title">Mandatory Physical Verification</div>
+              <div class="collection-point-desc">Claimants must present valid college identification before the administrator signs off on the physical release.</div>
+            </div>
+          </div>
+
+          <div class="collection-point-item">
+            <div class="collection-point-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="collection-point-title">Audited Resolution Record</div>
+              <div class="collection-point-desc">Every completed return is recorded with the handover timestamp and administrator remarks in the system.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Call to Action Banner
+       ====================================================================== -->
+  <section class="cta-section">
+    <div class="cta-grid-pattern"></div>
+    <div class="container">
+      <div class="cta-content">
+        <span class="cta-badge">Campus Community Action</span>
+        <h2 class="cta-title">Lost Something or Found an Item on Campus?</h2>
+        <p class="cta-desc">
+          Do not let valuable belongings remain unclaimed. Submit a report in minutes and let FindIt's smart matching engine connect you with rightful campus owners.
+        </p>
+
+        <div class="cta-actions">
+          <a href="report-lost.html" class="btn btn-lost btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+            Report Lost Item
+          </a>
+          <a href="report-found.html" class="btn btn-white btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Report Found Item
+          </a>
+          <a href="browse-items.html" class="btn btn-outline-white btn-lg">
+            Browse Items
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       F. Site Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- About FindIt -->
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <div class="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">Find<span>It</span></span>
+              <span class="brand-subtitle">Campus Lost &amp; Found</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            FindIt is an intelligent campus lost and found management system engineered for college communities. It automates item attribute matching and centralizes verified recoveries.
+          </p>
+          <div class="footer-college-tag">
+            <span>🎓 College Capstone Project · Frontend v1.0</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse-items.html">Browse Items</a></li>
+            <li><a href="report-lost.html">Report Lost</a></li>
+            <li><a href="report-found.html">Report Found</a></li>
+            <li><a href="matches.html">Smart Matches</a></li>
+            <li><a href="#howItWorks">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+          </ul>
+        </div>
+
+        <!-- Student Support -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Student Support</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Student Login</a></li>
+            <li><a href="register.html">Student Register</a></li>
+            <li><a href="student-dashboard.html">Student Dashboard</a></li>
+            <li><a href="my-reports.html">My Reports</a></li>
+            <li><a href="my-claims.html">My Claims</a></li>
+            <li><a href="profile.html">Student Profile</a></li>
+            <li><a href="admin-login.html">Admin Portal</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Information Placeholder -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact Support</h4>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Designated Campus Collection Points</span>
+            </div>
+            <div class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>support.campus@example-college.edu</span>
+            </div>
+            <div class="footer-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              </svg>
+              <span>Prepared for Flask REST API &amp; MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 FindIt – Smart Campus Lost and Found Management System. College Project.</p>
+        <div class="footer-bottom-links">
+          <a href="#howItWorks">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#campusCollection">Campus Collection</a>
+          <a href="admin-login.html">Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

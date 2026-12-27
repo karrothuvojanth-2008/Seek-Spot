@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Return Management | FindIt Admin Portal</title>
+  <meta name="description" content="Manage physical campus handovers, mark items ready for collection, and confirm authenticated property returns.">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Admin Sidebar Navigation -->
+    <aside class="sidebar" role="navigation" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <div class="brand-icon" style="background: linear-gradient(135deg, var(--navy-900), #dc2626);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Find<span>It</span></span>
+            <span class="brand-subtitle" style="color: #fca5a5;">Admin Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-title">Overview</span>
+        <a href="admin-dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <span class="sidebar-section-title">Campus Records</span>
+        <a href="manage-students.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Students</span>
+        </a>
+        <a href="manage-items.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          <span>All Items</span>
+        </a>
+        <a href="manage-items.html?type=Lost" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          <span>Lost Reports</span>
+        </a>
+        <a href="manage-items.html?type=Found" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Found Reports</span>
+        </a>
+
+        <span class="sidebar-section-title">Verification &amp; Handover</span>
+        <a href="matches.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Matching Overview</span>
+        </a>
+        <a href="verify-claims.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span>Claims Verification</span>
+        </a>
+        <a href="returns.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Return Management</span>
+        </a>
+
+        <span class="sidebar-section-title">Analytics</span>
+        <a href="admin-reports.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Reports &amp; Exports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-link" style="color: #fca5a5;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout (Admin)</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title">Item Return Management</h1>
+            <span class="topbar-subtitle">Physical handover tracking and administrative release authorization</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="badge badge-neutral">Physical Custody Required</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- MANDATORY RETURN POLICY NOTICE -->
+        <div style="background-color: var(--blue-50); border: 1.5px solid var(--blue-200); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 1rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--blue-600); flex-shrink: 0; margin-top: 0.15rem;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <div style="font-size: 0.875rem; color: var(--navy-900); line-height: 1.6;">
+            <strong>Physical Handover Requirement:</strong> An item must <strong>only</strong> be marked as <em>Returned</em> after the administrator confirms the actual in-person physical handover at the designated campus collection point. Items are never automatically marked as returned.
+          </div>
+        </div>
+
+        <!-- Returns Table -->
+        <div class="table-container">
+          <div class="table-header-bar">
+            <div>
+              <h3 class="table-title">Campus Return &amp; Handover Queue</h3>
+              <span style="font-size: 0.8125rem; color: var(--slate-500);">Demonstration preview of return tracking lifecycle</span>
+            </div>
+            <span class="badge badge-neutral">Flask API: GET /api/v1/admin/returns</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Item ID</th>
+                  <th>Item Name</th>
+                  <th>Claim ID</th>
+                  <th>Student ID</th>
+                  <th>Claim Status</th>
+                  <th>Return Status</th>
+                  <th>Return Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Demo Row 1: Ready for Collection -->
+                <tr>
+                  <td><span style="font-family: var(--font-mono); font-weight: 600;">#ITM-9120</span></td>
+                  <td><strong>Navy Blue Backpack</strong></td>
+                  <td><span style="font-family: var(--font-mono);">#CLM-1049</span></td>
+                  <td><strong>STU-2024-889</strong></td>
+                  <td><span class="badge badge-approved">Approved</span></td>
+                  <td><span class="badge badge-review">Ready for Collection</span></td>
+                  <td>--</td>
+                  <td>
+                    <button type="button" class="btn btn-success btn-sm btn-trigger-handover" data-item-id="#ITM-9120" data-student-id="STU-2024-889">
+                      Confirm Handover
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Demo Row 2: Awaiting Handover -->
+                <tr>
+                  <td><span style="font-family: var(--font-mono); font-weight: 600;">#ITM-8840</span></td>
+                  <td><strong>Casio Calculator</strong></td>
+                  <td><span style="font-family: var(--font-mono);">#CLM-0982</span></td>
+                  <td><strong>STU-2024-412</strong></td>
+                  <td><span class="badge badge-approved">Approved</span></td>
+                  <td><span class="badge badge-pending">Awaiting Handover</span></td>
+                  <td>--</td>
+                  <td>
+                    <button type="button" class="btn btn-outline-navy btn-sm btn-trigger-ready" data-item-id="#ITM-8840">
+                      Mark Ready
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Demo Row 3: Returned -->
+                <tr>
+                  <td><span style="font-family: var(--font-mono); font-weight: 600;">#ITM-7312</span></td>
+                  <td><strong>Student ID Card</strong></td>
+                  <td><span style="font-family: var(--font-mono);">#CLM-0841</span></td>
+                  <td><strong>STU-2023-110</strong></td>
+                  <td><span class="badge badge-approved">Approved</span></td>
+                  <td><span class="badge badge-found">Returned</span></td>
+                  <td>Nov 16, 2026</td>
+                  <td>
+                    <span style="font-size: 0.8125rem; color: #059669; font-weight: 600;">Handed Over</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Empty State Notice for Flask Integration -->
+        <div class="empty-state">
+          <div class="empty-state-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="empty-state-title">Ready for Live Return Lifecycle Sync</div>
+          <div class="empty-state-text">
+            When claims are verified in <code>findit_final</code>, approved entries populate this queue automatically. Staff confirm physical handover before updating return timestamps.
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirm Physical Handover Modal Dialog -->
+  <div class="modal-overlay" id="confirmHandoverModal" role="dialog" aria-modal="true" aria-labelledby="confirmHandoverTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmHandoverTitle" style="color: #059669;">Confirm Physical Handover</h3>
+        <button type="button" class="modal-close-btn handover-close-trigger" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="confirmHandoverForm">
+        <div class="modal-body">
+          <input type="hidden" id="handoverModalItemId">
+          <input type="hidden" id="handoverModalStudentId">
+
+          <p style="font-size: 0.9375rem; color: var(--slate-700); margin-bottom: 1rem;">
+            Please ensure the student has physically presented valid college identification and received the item before confirming handover.
+          </p>
+
+          <div class="form-group">
+            <label for="handoverDate" class="form-label">Handover Date <span class="required">*</span></label>
+            <input type="date" id="handoverDate" class="form-control" required value="2026-11-19">
+          </div>
+
+          <div class="form-group">
+            <label for="handoverRemarks" class="form-label">Handover Audit Remarks</label>
+            <textarea id="handoverRemarks" class="form-control form-textarea" rows="2" placeholder="e.g., Physical student ID checked and verified at campus desk. Item returned in good condition."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline handover-close-trigger">Cancel</button>
+          <button type="submit" class="btn btn-success">Confirm &amp; Mark Returned</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mark Ready for Collection Modal Dialog -->
+  <div class="modal-overlay" id="markReadyModal" role="dialog" aria-modal="true" aria-labelledby="markReadyTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="markReadyTitle">Mark Ready for Collection</h3>
+        <button type="button" class="modal-close-btn handover-close-trigger" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="markReadyForm">
+        <div class="modal-body">
+          <input type="hidden" id="readyModalItemId">
+          <div class="form-group">
+            <label for="readyDesk" class="form-label">Designated Collection Point <span class="required">*</span></label>
+            <select id="readyDesk" class="form-select" required>
+              <option value="Central Library Helpdesk">Designated Campus Collection Desk 1</option>
+              <option value="Main Gate Security Control">Designated Campus Collection Desk 2</option>
+              <option value="Student Affairs Office">Designated Campus Collection Desk 3</option>
+            </select>
+            <div class="form-text">The claimant will be notified with collection instructions.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline handover-close-trigger">Cancel</button>
+          <button type="submit" class="btn btn-primary">Mark Ready</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

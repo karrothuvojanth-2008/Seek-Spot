@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | FindIt Campus Lost &amp; Found</title>
+  <meta name="description" content="Campus administration portal for lost property oversight, claim verification, and physical return handovers.">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Admin Sidebar Navigation -->
+    <aside class="sidebar" role="navigation" aria-label="Admin Navigation" style="background-color: var(--navy-950); border-right: 1px solid rgba(255,255,255,0.08);">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <div class="brand-icon" style="background: linear-gradient(135deg, var(--navy-900), #dc2626);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Find<span>It</span></span>
+            <span class="brand-subtitle" style="color: #fca5a5;">Admin Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-title">Overview</span>
+        <a href="admin-dashboard.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <span class="sidebar-section-title">Campus Records</span>
+        <a href="manage-students.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Students</span>
+        </a>
+        <a href="manage-items.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          <span>All Items</span>
+        </a>
+        <a href="manage-items.html?type=Lost" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          <span>Lost Reports</span>
+        </a>
+        <a href="manage-items.html?type=Found" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Found Reports</span>
+        </a>
+
+        <span class="sidebar-section-title">Verification &amp; Handover</span>
+        <a href="matches.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Matching Overview</span>
+        </a>
+        <a href="verify-claims.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span>Claims Verification</span>
+        </a>
+        <a href="returns.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>Return Management</span>
+        </a>
+
+        <span class="sidebar-section-title">Analytics</span>
+        <a href="admin-reports.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Reports &amp; Exports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-link" style="color: #fca5a5;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout (Admin)</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title">Administrative Dashboard</h1>
+            <span class="topbar-subtitle">System oversight, claim verifications, and physical handover audit</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-user">
+            <div class="topbar-avatar" style="background: linear-gradient(135deg, var(--navy-900), #dc2626);">ADM</div>
+            <div class="topbar-user-info">
+              <span class="topbar-user-name">Campus Administrator</span>
+              <span class="topbar-user-role" style="color: #dc2626;">Staff Custody Desk</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- 5 Summary Cards (Neutral Placeholders - No Fabricated Stats) -->
+        <div class="stats-grid stats-grid-5">
+          <!-- Stat 1 -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Total Students</span>
+              <div class="stat-icon stat-icon-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              </div>
+            </div>
+            <div class="stat-value">--</div>
+            <div class="stat-note">students table sync pending</div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Total Lost Items</span>
+              <div class="stat-icon stat-icon-red">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+              </div>
+            </div>
+            <div class="stat-value">--</div>
+            <div class="stat-note">items table (type: Lost)</div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Total Found Items</span>
+              <div class="stat-icon stat-icon-green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+            </div>
+            <div class="stat-value">--</div>
+            <div class="stat-note">items table (type: Found)</div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Pending Claims</span>
+              <div class="stat-icon stat-icon-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+            </div>
+            <div class="stat-value">--</div>
+            <div class="stat-note">claims table review queue</div>
+          </div>
+
+          <!-- Stat 5 -->
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-label">Returned Items</span>
+              <div class="stat-icon stat-icon-purple">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+            </div>
+            <div class="stat-value">--</div>
+            <div class="stat-note">completed handovers</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Toolbar -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="card-header">
+            <h3 class="card-title">Administrative Quick Actions</h3>
+            <span style="font-size: 0.8125rem; color: var(--slate-500);">Core administrative workflows</span>
+          </div>
+          <div class="card-body" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="verify-claims.html" class="btn btn-navy">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              Verify Pending Claims
+            </a>
+            <a href="returns.html" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              Manage Handover Returns
+            </a>
+            <a href="manage-items.html" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              Browse All Campus Items
+            </a>
+            <a href="manage-students.html" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+              Manage Registered Students
+            </a>
+            <a href="admin-reports.html" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              Generate System Reports
+            </a>
+          </div>
+        </div>
+
+        <!-- 2 Column Section: Pending Claims & Recently Reported Items -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+          <!-- Pending Claims Section -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Pending Claims Queue</h3>
+              <a href="verify-claims.html" style="font-size: 0.8125rem; color: var(--blue-600); font-weight: 600;">Open Claim Verification &rarr;</a>
+            </div>
+            <div class="card-body">
+              <div class="empty-state" style="padding: 2.5rem 1rem;">
+                <div class="empty-state-icon" style="background-color: var(--status-pending-bg); color: var(--status-pending);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div class="empty-state-title">No Claims Awaiting Decision</div>
+                <div class="empty-state-text">
+                  When students submit ownership claims, they are routed directly to this queue for administrative review and remarks.
+                </div>
+                <a href="verify-claims.html" class="btn btn-navy btn-sm">View Verification Panel</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recently Reported Items -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recently Reported Items</h3>
+              <a href="manage-items.html" style="font-size: 0.8125rem; color: var(--blue-600); font-weight: 600;">View All Items &rarr;</a>
+            </div>
+            <div class="card-body">
+              <div class="empty-state" style="padding: 2.5rem 1rem;">
+                <div class="empty-state-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </div>
+                <div class="empty-state-title">Awaiting Live Database Items</div>
+                <div class="empty-state-text">
+                  New campus lost and found submissions will appear here chronologically once the Flask backend connects to <code>findit_final</code>.
+                </div>
+                <a href="manage-items.html" class="btn btn-outline btn-sm">Open Item Inventory</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Audit Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">System Activity Log</h3>
+            <span style="font-size: 0.8125rem; color: var(--slate-500);">Administrative Audit Trail</span>
+          </div>
+          <div class="card-body">
+            <div class="empty-state" style="padding: 2rem 1rem;">
+              <div class="empty-state-icon" style="background-color: var(--slate-100); color: var(--navy-800);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              </div>
+              <div class="empty-state-title">No Audit Events Logged Yet</div>
+              <div class="empty-state-text">
+                Every claim approval, rejection, and item return confirmation by administrators will be permanently logged here for administrative accountability.
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

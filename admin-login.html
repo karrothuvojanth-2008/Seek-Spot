@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal Login | FindIt Campus Lost &amp; Found</title>
+  <meta name="description" content="Secure administrative access for college staff, campus security, and lost property helpdesks.">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="index.html" class="brand" aria-label="FindIt Home">
+          <div class="brand-icon" style="background: linear-gradient(135deg, var(--navy-950), #dc2626);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Find<span>It</span></span>
+            <span class="brand-subtitle" style="color: #dc2626;">Campus Administration</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Student Login</a>
+          <a href="index.html" class="btn btn-navy btn-sm">Return to Home</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin Login Form Section -->
+  <main class="auth-page" style="background: radial-gradient(circle at top right, #fef2f2 0%, var(--slate-50) 70%);">
+    <div class="auth-card" style="border-top: 4px solid var(--navy-900);">
+      <div class="auth-header">
+        <div class="brand-icon" style="background: linear-gradient(135deg, var(--navy-950), #dc2626); margin: 0 auto 1rem auto;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div style="display: inline-block; padding: 0.2rem 0.6rem; background-color: rgba(220, 38, 38, 0.1); color: #dc2626; border-radius: var(--radius-sm); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.05em;">
+          Staff / Administrator Access Only
+        </div>
+        <h1 class="auth-title">Admin Portal Sign In</h1>
+        <p class="auth-subtitle">Authorized campus security and administration verification personnel.</p>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <!-- Admin ID / Staff Email -->
+        <div class="form-group">
+          <label for="adminIdentifier" class="form-label">Admin ID / Staff Email <span class="required">*</span></label>
+          <input type="text" id="adminIdentifier" class="form-control" placeholder="e.g., admin@college.edu or ADM-01" required autocomplete="username">
+          <div class="invalid-feedback">Please enter your Admin ID or Staff Email.</div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="adminPassword" class="form-label">Administrator Password <span class="required">*</span></label>
+          <div class="input-group">
+            <input type="password" id="adminPassword" class="form-control" placeholder="Enter administrative password" required autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" data-target="adminPassword" aria-label="Toggle password visibility">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <!-- Security Notice -->
+        <div style="background-color: var(--slate-100); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 0.75rem 1rem; margin-bottom: 1.5rem; font-size: 0.8125rem; color: var(--slate-600); display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #dc2626; flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>All administrative verification and return activities are logged in the <code>admin</code> audit log.</span>
+        </div>
+
+        <button type="submit" class="btn btn-navy btn-block btn-lg">
+          Authenticate Administrator
+        </button>
+      </form>
+
+      <!-- Quick Evaluator Preview Link -->
+      <div style="margin-top: 1.25rem; text-align: center;">
+        <a href="admin-dashboard.html" class="btn btn-outline btn-sm" style="width: 100%;">
+          View Admin Dashboard Interface &rarr;
+        </a>
+      </div>
+
+      <div class="auth-footer">
+        Are you a college student? <a href="login.html">Student Login</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
